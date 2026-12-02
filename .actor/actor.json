@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "appstore-review-monitor",
+  "title": "App Store Reviews Scraper & New-Review Monitor",
+  "description": "Get Apple App Store reviews for any app and country: stars, title, text, app version, author and date. Schedule it to get only reviews you have not seen before. Paste an App Store link or app id. Billed per review returned; empty runs are free.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

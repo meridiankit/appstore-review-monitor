@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "App Store reviews",
+  "description": "One dataset row per review, plus a SUMMARY record with the result for each app and country.",
+  "properties": {
+    "reviews": {
+      "type": "string",
+      "title": "Reviews",
+      "description": "Stars, title, text, app version, author, date, and whether each review is new.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Status, counts, and any problem for each app and country.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

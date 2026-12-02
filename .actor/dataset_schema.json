@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Reviews",
+      "transformation": {
+        "fields": ["appName", "country", "rating", "title", "text", "version", "date", "change", "author"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "appName": { "label": "App", "format": "text" },
+          "country": { "label": "Country", "format": "text" },
+          "rating": { "label": "Stars", "format": "number" },
+          "title": { "label": "Title", "format": "text" },
+          "text": { "label": "Review", "format": "text" },
+          "version": { "label": "App version", "format": "text" },
+          "date": { "label": "Date", "format": "date" },
+          "change": { "label": "New?", "format": "text" },
+          "author": { "label": "Author", "format": "text" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "title": "App Store reviews",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "apps": {
+      "title": "Apps",
+      "type": "array",
+      "editor": "stringList",
+      "description": "App Store links or app ids. Any of these work: https://apps.apple.com/us/app/whatsapp-messenger/id310633997, 310633997, or id310633997. Google Play links are not supported.",
+      "prefill": ["https://apps.apple.com/us/app/whatsapp-messenger/id310633997"]
+    },
+    "countries": {
+      "title": "App Store countries",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Two-letter store codes such as us, gb, de, in, br, jp. Each country is a separate store with its own reviews, so an app can have many reviews in one country and none in another. Every row shows the country it came from.",
+      "prefill": ["us"]
+    },
+    "maxReviewsPerApp": {
+      "title": "Max reviews per app and country",
+      "type": "integer",
+      "description": "Most recent reviews to return for each app in each country. Apple shows at most 500 per country.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 100,
+      "unit": "reviews"
+    },
+    "ratings": {
+      "title": "Only these star ratings",
+      "type": "array",
+      "editor": "select",
+      "description": "Leave empty for all ratings. Pick 1 and 2 to watch complaints only. The run keeps reading pages until it finds enough matching reviews.",
+      "items": {
+        "type": "string",
+        "enum": ["1", "2", "3", "4", "5"],
+        "enumTitles": ["1 star", "2 stars", "3 stars", "4 stars", "5 stars"]
+      }
+    },
+    "mode": {
+      "title": "Which reviews to return",
+      "type": "string",
+      "editor": "select",
+      "description": "Use 'Only new' on a schedule: each run returns and charges only reviews this monitor has not returned before. Every row also has a 'change' field set to new or unchanged.",
+      "enum": ["all", "newOnly"],
+      "enumTitles": ["All recent reviews", "Only new since the last run"],
+      "default": "all"
+    },
+    "monitorName": {
+      "title": "Monitor name",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Runs with the same name share one memory of which reviews were already returned. Use a different name for each schedule or client. Letters, numbers, '-' and '_'.",
+      "default": "default",
+      "sectionCaption": "Advanced"
+    },
+    "maxConcurrency": {
+      "title": "Apps read at the same time",
+      "type": "integer",
+      "description": "Higher is faster for long app lists. Lower it if Apple starts rate limiting.",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 3
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "editor": "proxy",
+      "description": "Not needed for most runs. Turn on only if Apple blocks requests.",
+      "prefill": { "useApifyProxy": false },
+      "default": { "useApifyProxy": false }
+    }
+  },
+  "required": ["apps", "countries"]
+}
